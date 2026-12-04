@@ -9,8 +9,24 @@ function buildRequestBody(systemPrompt, userMessage) {
   });
 }
 
+// Newer models return a (possibly empty) thinking block before the text,
+// so collect every text block instead of reading content[0].
 function extractResponseText(result) {
-  return result.content?.[0]?.text || '';
+  const text = (result.content || [])
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
+    .trim();
+
+  if (result.stop_reason === 'refusal') {
+    throw new Error('Claude a refusé de générer ce contenu.');
+  }
+  if (!text) {
+    throw new Error(result.stop_reason === 'max_tokens'
+      ? 'Réponse coupée : limite de tokens atteinte avant le texte.'
+      : 'Réponse vide de Claude.');
+  }
+  return text;
 }
 
 async function fetchClaude(url, headers, systemPrompt, userMessage, errorHandlers = {}) {
