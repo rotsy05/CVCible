@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CVCible - Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <h1>CVCible - Configuration</h1>
+    <div id="toast" class="toast hidden"></div>
+
+    <section class="section">
+      <h2>Informations personnelles</h2>
+      <div class="row">
+        <div class="field"><label for="firstName">Pr&eacute;nom</label><input type="text" id="firstName"></div>
+        <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="email">Email</label><input type="email" id="email"></div>
+        <div class="field"><label for="phone">T&eacute;l&eacute;phone</label><input type="tel" id="phone"></div>
+      </div>
+      <div class="field"><label for="city">Ville</label><input type="text" id="city"></div>
+      <div class="field">
+        <label for="summary">R&eacute;sum&eacute; professionnel</label>
+        <textarea id="summary" rows="3" placeholder="D&eacute;crivez-vous en quelques phrases..."></textarea>
+      </div>
+      <div class="field">
+        <label>Photo de profil (optionnel)</label>
+        <div id="photo-preview-container" class="photo-preview-container hidden">
+          <img id="photo-preview" class="photo-preview" alt="Photo de profil">
+          <button type="button" id="remove-photo" class="btn-remove-photo">Supprimer la photo</button>
+        </div>
+        <div id="photo-upload-zone" class="photo-upload-zone">
+          <span class="photo-icon">&#128247;</span>
+          <p>Cliquez pour ajouter une photo</p>
+          <p class="dropzone-hint">JPG ou PNG, max 2 Mo</p>
+          <input type="file" id="photo-file-input" accept="image/jpeg,image/png" hidden>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Exp&eacute;riences professionnelles</h2>
+      <div id="experiences-container"></div>
+      <button type="button" id="add-experience" class="btn-secondary">+ Ajouter une exp&eacute;rience</button>
+    </section>
+
+    <section class="section">
+      <h2>Projets</h2>
+      <div id="projects-container"></div>
+      <button type="button" id="add-project" class="btn-secondary">+ Ajouter un projet</button>
+    </section>
+
+    <section class="section">
+      <h2>Formation</h2>
+      <div id="education-container"></div>
+      <button type="button" id="add-education" class="btn-secondary">+ Ajouter une formation</button>
+    </section>
+
+    <section class="section">
+      <h2>Comp&eacute;tences</h2>
+      <div class="field">
+        <label for="skills">Comp&eacute;tences (s&eacute;par&eacute;es par des virgules)</label>
+        <input type="text" id="skills" placeholder="JavaScript, Python, Gestion de projet...">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Langues</h2>
+      <div id="languages-container"></div>
+      <button type="button" id="add-language" class="btn-secondary">+ Ajouter une langue</button>
+    </section>
+
+    <section class="section">
+      <h2>Importer un CV</h2>
+      <div id="cv-dropzone" class="dropzone">
+        <div class="dropzone-content">
+          <span class="dropzone-icon">&#128196;</span>
+          <p>Glissez-d&eacute;posez un fichier PDF ou TXT ici</p>
+          <p class="dropzone-hint">ou cliquez pour s&eacute;lectionner un fichier</p>
+          <input type="file" id="cv-file-input" accept=".pdf,.txt" hidden>
+        </div>
+        <div id="cv-file-name" class="dropzone-filename hidden"></div>
+      </div>
+      <div class="field" style="margin-top: 12px;">
+        <label for="rawCv">Contenu du CV (modifiable)</label>
+        <textarea id="rawCv" rows="6" placeholder="Le texte extrait de votre fichier appara&icirc;tra ici. Vous pouvez aussi coller directement..."></textarea>
+      </div>
+    </section>
+
+    <section class="section">
+      <details>
+        <summary class="advanced-toggle">Avanc&eacute;</summary>
+        <div class="field" style="margin-top: 12px;">
+          <label for="apiKey">Cl&eacute; API Anthropic (optionnel)</label>
+          <input type="password" id="apiKey" placeholder="sk-ant-...">
+          <small>Par d&eacute;faut, l'extension utilise le proxy int&eacute;gr&eacute;. Renseignez votre propre cl&eacute; ici pour l'utiliser en direct.
+            Obtenez-en une sur <a href="https://console.anthropic.com/" target="_blank">console.anthropic.com</a></small>
+        </div>
+      </details>
+    </section>
+
+    <div class="actions">
+      <button id="save-btn" class="btn-primary">Enregistrer</button>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

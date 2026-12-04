@@ -1,0 +1,14 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; width: 300px; }
+.popup { padding: 16px; }
+h1 { font-size: 18px; color: #111144; margin-bottom: 12px; }
+.status { padding: 10px; border-radius: 6px; margin-bottom: 12px; font-size: 13px; }
+.status.has-job { background: #F4F1EC; color: #223382; }
+.status.no-job { background: rgba(249,133,19,0.15); color: #223382; }
+.status.no-profile { background: rgba(34,51,130,0.1); color : #F98513; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+button {
+  padding: 10px; border: none; border-radius: 6px; font-size: 13px;
+  cursor: pointer; background: #223382; color: white; font-weight: 500;
+}
+button:hover { background: #F98513; }

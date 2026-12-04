@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>CVCible</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel">
+    <header>
+      <h1>CVCible</h1>
+      <button id="btn-options" class="icon-btn" title="Options">&#9881;</button>
+    </header>
+
+    <section id="profile-warning" class="section hidden">
+      <div class="warning-banner">
+        <p><strong>Profil incomplet</strong></p>
+        <p>Renseignez vos informations personnelles pour g&eacute;n&eacute;rer des documents adapt&eacute;s.</p>
+        <button id="btn-fill-profile" class="btn-primary" style="margin-top: 8px;">Compl&eacute;ter mon profil</button>
+      </div>
+    </section>
+
+    <section id="job-section" class="section hidden">
+      <h2>Offre d&eacute;tect&eacute;e</h2>
+      <div class="job-card">
+        <div id="job-source" class="job-source-badge"></div>
+        <div id="job-title" class="job-title"></div>
+        <div id="job-company" class="job-meta"></div>
+        <div id="job-location" class="job-meta"></div>
+        <div id="job-contract" class="job-meta"></div>
+      </div>
+    </section>
+
+    <section id="no-job-section" class="section">
+      <div class="empty-state">
+        <p>Aucune offre d&eacute;tect&eacute;e.</p>
+        <p>Naviguez vers une offre sur <strong>JobTeaser</strong>, <strong>LinkedIn</strong> ou <strong>Indeed</strong> pour commencer.</p>
+      </div>
+    </section>
+
+    <section id="actions-section" class="section hidden">
+      <h2>G&eacute;n&eacute;rer</h2>
+      <div class="btn-group">
+        <button id="btn-cv" class="btn-generate" data-type="cv">CV adapt&eacute;</button>
+        <button id="btn-letter" class="btn-generate" data-type="coverLetter">Lettre de motivation</button>
+        <button id="btn-message" class="btn-generate" data-type="message">Message court</button>
+      </div>
+    </section>
+
+    <section id="loading-section" class="section hidden">
+      <div class="loader">
+        <div class="spinner"></div>
+        <p id="loading-text">G&eacute;n&eacute;ration en cours...</p>
+      </div>
+    </section>
+
+    <section id="result-section" class="section hidden">
+      <h2 id="result-title">R&eacute;sultat</h2>
+      <div id="photo-option" class="photo-option hidden">
+        <label class="checkbox-label">
+          <input type="checkbox" id="include-photo" checked>
+          Inclure ma photo sur le CV
+        </label>
+      </div>
+      <div class="result-actions">
+        <button id="btn-export-pdf" class="btn-primary">T&eacute;l&eacute;charger en PDF</button>
+        <button id="btn-copy" class="btn-secondary">Copier le texte</button>
+      </div>
+      <div class="preview-container">
+        <iframe id="preview-frame" class="preview-frame"></iframe>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "cvcible",
+  "version": "1.0.0",
+  "description": "Chrome extension to scrape JobTeaser offers and generate tailored CVs, cover letters, and application messages via Claude API",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  },
+  "devDependencies": {
+    "copy-webpack-plugin": "^12.0.2",
+    "webpack": "^5.97.1",
+    "webpack-cli": "^6.0.1"
+  }
+}
