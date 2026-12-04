@@ -15,8 +15,7 @@
     "*://*.linkedin.com/*",
     "*://*.indeed.com/*",
     "*://*.indeed.fr/*",
-    "https://api.anthropic.com/*",
-    "https://cvcible-proxy.repere-extension.workers.dev/*"
+    "https://api.anthropic.com/*"
   ],
   "background": {
     "service_worker": "service-worker.js"

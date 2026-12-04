@@ -1,4 +1,4 @@
-import { CLAUDE_API_URL, PROXY_API_URL, CLAUDE_MODEL, CLAUDE_MAX_TOKENS } from '../shared/constants.js';
+import { CLAUDE_API_URL, CLAUDE_MODEL, CLAUDE_MAX_TOKENS } from '../shared/constants.js';
 
 function buildRequestBody(systemPrompt, userMessage) {
   return JSON.stringify({
@@ -47,10 +47,6 @@ async function fetchClaude(url, headers, systemPrompt, userMessage, errorHandler
   return extractResponseText(await response.json());
 }
 
-function callViaProxy(systemPrompt, userMessage) {
-  return fetchClaude(`${PROXY_API_URL}/api/message`, {}, systemPrompt, userMessage);
-}
-
 function callDirect(apiKey, systemPrompt, userMessage) {
   return fetchClaude(CLAUDE_API_URL, {
     'x-api-key': apiKey,
@@ -62,7 +58,8 @@ function callDirect(apiKey, systemPrompt, userMessage) {
 }
 
 export async function callClaude(apiKey, systemPrompt, userMessage) {
-  return apiKey
-    ? callDirect(apiKey, systemPrompt, userMessage)
-    : callViaProxy(systemPrompt, userMessage);
+  if (!apiKey) {
+    throw new Error('Clé API manquante. Renseignez votre clé Anthropic dans les options.');
+  }
+  return callDirect(apiKey, systemPrompt, userMessage);
 }

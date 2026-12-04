@@ -9,8 +9,6 @@ dist/
 .dev.vars
 *.pem
 *.key
-proxy/.wrangler/
-.wrangler/
 
 # Données personnelles (CV, captures)
 *.pdf
