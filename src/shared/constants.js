@@ -1,6 +1,6 @@
 export const CLAUDE_API_URL = 'https://api.anthropic.com/v1/messages';
 export const PROXY_API_URL = 'https://cvcible-proxy.repere-extension.workers.dev';
-export const CLAUDE_MODEL = 'claude-sonnet-4-20250514';
+export const CLAUDE_MODEL = 'claude-sonnet-5-5';
 export const CLAUDE_MAX_TOKENS = 4096;
 
 export const STORAGE_KEYS = {

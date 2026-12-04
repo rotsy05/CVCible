@@ -9,7 +9,7 @@ compatibility_date = "2024-01-01"
 # Comma-separated Chrome extension IDs allowed to call the proxy
 # (chrome://extensions → CVCible → ID). Empty = every request is refused.
 ALLOWED_EXTENSION_IDS = ""
-CLAUDE_MODEL = "claude-sonnet-4-20250514"
+CLAUDE_MODEL = "claude-sonnet-5-5"
 MAX_TOKENS = "4096"
 
 # 10 requests per minute per IP
